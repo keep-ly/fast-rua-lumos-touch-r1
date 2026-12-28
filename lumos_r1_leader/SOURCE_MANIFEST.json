@@ -1,0 +1,91 @@
+{
+  "product": "lumos_x5",
+  "generated_on": "2026-10-27",
+  "scope": "X5 teleoperation, LeRobot v3 data collection, and local robot control for remote S100 inference",
+  "source_device": {
+    "role": "S100 verified baseline",
+    "os": "Ubuntu 22.04 aarch64"
+  },
+  "target_device": {
+    "hardware": "RDK X5 x5_rdk_v2 1_B",
+    "rdkos": "3.5.0",
+    "os": "Ubuntu 22.04 aarch64",
+    "python": "3.10.12"
+  },
+  "teleoperation": {
+    "repository": "https://github.com/servodevelop/touch-leader-arm.git",
+    "branch": "origin/codex/lumos-follow-smoothing",
+    "commit": "0306c2d612814aac5adf6b04f25c38903dc70216",
+    "upstream_entry_sha256": "3f251204260bc4d426d123a656f994d3f4d22a4eaf587ab66f94661f91a94ff9",
+    "project_joint_signs": [-1.0, 1.0, 1.0, 1.0, 1.0, -1.0]
+  },
+  "device_configuration": {
+    "calibration_sha256": "72d74c08c92b0132b70dd719a046769fe9f7a73dc6f46d656edf98852425ed02",
+    "calibration_role": "factory provenance only; active device calibration is field-updatable after validation and backup",
+    "active_calibration_path": "teleoperation/config/calibration.json"
+  },
+  "lumos_sdk": {
+    "python_extension_sha256": "fe4be4b595df8c7751c430733289f89157c1e77d2a26578680c32f49a42d4c5c",
+    "native_library_sha256": "300c4d741018f3b2aa0b81fe6df6dcf5ae9476982373eb976b0b4de15629f8a9",
+    "runtime_link_helper_sha256": "bec125b429902159804205ce40841f45ff72173633d33ee61d76ce57d2948135",
+    "runtime_link_policy": "setup, teleoperation, data collection, replay, and inference entries rebuild required compatibility symlinks from versioned project-local libraries"
+  },
+  "data_collection": {
+    "source": "S100 verified V2.2.9 data-collection mainline",
+    "format": "LeRobot v3.0",
+    "python": "3.10",
+    "environment": ".venvs/lerobot-v3",
+    "core_sha256": {
+      "official_teleop_recording.py": "f8325e4bc756380887cb8d5b2256585e556a4076914576b51c7444c5e78e6ea3",
+      "record_lerobot_v3.py": "0f311756dae3b75b4471bd2edf74bb6b6de7e021ff33f17a677151f066a3cb38",
+      "isolated_video.py": "d005c8bb03318c346d086fab5c8a87d22e1d7b5231502b832d695273ce3271ca",
+      "protocol.py": "22ab069b00bb1212bc3243df09535429b5ba19c5837a79da2f4d6946d8247b27",
+      "timing_audit.py": "525a19d3808fc9a40e1e84d7098b9680f3bd6ccd60b2eff9afbca1c7113c2a41",
+      "save_transaction.py": "c3a885f60dcfbcdaf96549dac25a722e75dc6412531caa23039464df3c60a47d",
+      "sync_dataset.py": "d10391a2f7b794173bb8dfbe53e320855ab9645a980b737afec48f81cf54318f",
+      "validate_dataset.py": "0a690b993bf081fb43e0c78021abc8807738ca666c6d6bb5d58a6aa7e0fb03f9",
+      "replay_episode.py": "1f3ab2bdfa72c2376073c45a6ff181fd1571cfa7982fd3f0ecd7f72ab4efd17e",
+      "episode_data.py": "5ec1f0d41b185cbceacc31b896c90d0a500e565c32f5c2bd5fcf16ebaf0d4fc2",
+      "replay_lumos_adapter.py": "419d766096b8123213852909e0f24629e7618f46123a010ff0582b7e11fba91b"
+    },
+    "x5_adaptation": [
+      "project-relative paths",
+      "calibration-selected CAN interface",
+      "verified X5 teleoperation entry",
+      "bounded project-local diagnostics",
+      "offline Hugging Face mode",
+      "per-episode transactional save and crash recovery"
+    ]
+  },
+  "inference_control": {
+    "model_id": "M2.2 baseline plus explicitly identified field candidates",
+    "control_owner": "X5",
+    "inference_owner": "S100 BPU",
+    "protocol": "lumos-m2.2-grpc-v1 over LeRobot 0.4.1 AsyncInference gRPC",
+    "observation": "640x480 RGB image encoded as JPEG plus 7D follower state",
+    "response": "100x7 physical-unit action chunk",
+    "core_sha256": {
+      "control_runtime.py": "456ad178869a7215cc9a05e11f8ad31d601cb7bbb0a9616d294ccd7732bc15c8",
+      "remote_bpu_backend.py": "b0a52c259b6996258561bd88a2ba0e649ee315c9da8d40ee3897c25a17748736",
+      "protocol.py": "bc1cdf5c7270e1126fe5c0828e3db701f9327fcf4d95b93394a9913d24fc4ed4",
+      "act_execution_plugins.py": "6f8b796be5664bd06349c17dfe7f6985e3208abbc3b634849992f9924ef64187",
+      "act_motion_guard.py": "75a0d28479f51edf28e6abf7d2cd2ae929ae76c8993fc099e26b3995b0c74378",
+      "run_m2_2.sh": "b70cd15fd2c55c10637da64b472e049950d36cc592d42e89f1c7c90a8fdefefb",
+      "run_field_model.sh": "863535e4e8f17f4e96007dd1447c15949d2bb9b173ad1e00b29cf7c197a4adf1",
+      "check_server.sh": "d23b14ed698ca6e8a5160962b356fc88ca9981bd99555668be9f8c24f9690453"
+    }
+  },
+  "validation": {
+    "x5_offline": "passed_2026-10-20",
+    "upstream_control_tests": "9_passed",
+    "native_link_check": "passed",
+    "x5_hardware": "teleoperation_passed_2026-10-19; synchronized episode replay passed_2026-10-25 after compatibility-link recovery",
+    "camera_read_check": "640x480_requested_30fps_measured_29.11fps_2026-10-20",
+    "data_collection_hardware": "2733_frame_raw_and_offline_sync validation passed; transactional rollback fault injection passed on X5 2026-10-26",
+    "known_timing_observation": "three leader serial read stalls of about 0.9s retained and flagged in acceptance data",
+    "inference_control_offline": "18 tests passed",
+    "remote_client_to_real_s100_bpu_same_host_loopback": "passed; 100x7; approximately 36.3ms; not a cross-device LAN result",
+    "remote_s100_cross_device": "X5 handshake and 10/10 zero-input requests passed against S100 192.168.50.227:50051; BPU 9.75-10.50ms; observed roundtrip 31.24-287.89ms",
+    "remote_inference_hardware": "pending robot acceptance for latest S100 session/request chain"
+  }
+}

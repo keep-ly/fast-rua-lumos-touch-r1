@@ -1,0 +1,34 @@
+{
+  "joints": [
+    {
+      "joint": 1,
+      "lower_deg": -160.812,
+      "upper_deg": 162.299
+    },
+    {
+      "joint": 2,
+      "lower_deg": -11.967,
+      "upper_deg": 196.374
+    },
+    {
+      "joint": 3,
+      "lower_deg": -182.801,
+      "upper_deg": -0.317
+    },
+    {
+      "joint": 4,
+      "lower_deg": -96.75,
+      "upper_deg": 99.001
+    },
+    {
+      "joint": 5,
+      "lower_deg": -98.214,
+      "upper_deg": 99.722
+    },
+    {
+      "joint": 6,
+      "lower_deg": -163.851,
+      "upper_deg": 163.348
+    }
+  ]
+}

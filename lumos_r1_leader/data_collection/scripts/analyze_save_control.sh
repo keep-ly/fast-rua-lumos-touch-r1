@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$SCRIPT_DIR/common.sh"
+
+if [ ! -x "$RECORD_PYTHON" ]; then
+    echo "数采环境不存在，请先执行：bash data_collection/scripts/setup.sh" >&2
+    exit 2
+fi
+
+exec "$RECORD_PYTHON" -B "$MODULE_ROOT/src/analyze_save_control.py" "$@"

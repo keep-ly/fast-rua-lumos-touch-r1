@@ -1,0 +1,77 @@
+# Build, runtime and local-only output
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/
+**/.venv/
+**/.venvs/
+**/runs/
+**/results/
+**/logs/
+**/artifacts/
+**/var/
+**/.cache/
+*.log
+
+# Model and large experiment assets
+**/*.safetensors
+**/*.pt
+**/*.pth
+**/*.bin
+**/*.ckpt
+**/*.mp4
+**/*.jsonl
+**/*.parquet
+**/*.urdf
+**/*.URDF
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Project-local deployment artifacts and hardware CAD package
+/deploy/
+/URDF/
+/lumos_r1_leader/**/*.urdf
+/Fast-RUA-main/deploy/
+/Fast-RUA-main/rollback_home_end/
+/Fast-RUA-main/rollback_home_end.tgz
+/calibration_config_dir_change_report_20261223.md
+/global_camera_recalibration_20261227_q12_report.md
+/lumos_wrist_d405_report.md
+
+# The inner Fast-RUA checkout contains private deployment notes. Public docs are
+# maintained at the top-level docs/ directory.
+/Fast-RUA-main/docs/deployment/
+/Fast-RUA-main/harness/src/rua_harness/real/lumos/README.md
+/Fast-RUA-main/harness/config/lumos.local.json
+/Fast-RUA-main/harness/config/lumos.settings.local.json
+/Fast-RUA-main/harness/config/lumos.q12_20261223.json
+/Fast-RUA-main/harness/calibration/*
+!/Fast-RUA-main/harness/calibration/README.md
+!/Fast-RUA-main/harness/calibration/.gitkeep
+/lumos_r1_leader/teleoperation/config/calibration.json
+
+# The leader repository contains large recordings and field-only manuals.
+/lumos_r1_leader/bread_toaster_demo_20000101_081138_raw/
+/lumos_r1_leader/teleoperation/vendor/
+/lumos_r1_leader/*.md
+!/lumos_r1_leader/README.md
+!/lumos_r1_leader/THIRD_PARTY_NOTICES.md
+/lumos_r1_leader/**/*.jsonl
+/lumos_r1_leader/**/*.mp4
+/lumos_r1_leader/**/*.parquet
+
+# Keep the standalone SDK binary that is required on the AGX.
+startouch_sdk-ready/interface_py/*.so
+!startouch_sdk-ready/interface_py/startouch.cpython-312-aarch64-linux-gnu.so
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

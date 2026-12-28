@@ -1,0 +1,13 @@
+# Locked Python 3.10 environment for X5 teleoperation support and data collection.
+lerobot==0.4.1
+torch==2.7.1
+torchvision==0.22.1
+numpy==2.2.6
+scipy==1.15.3
+opencv-python-headless==4.12.0.88
+datasets==4.1.1
+pyarrow==25.0.1
+av==15.1.0
+huggingface-hub==0.35.3
+grpcio==1.73.1
+protobuf==6.33.6
