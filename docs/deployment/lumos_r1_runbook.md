@@ -29,7 +29,7 @@ cd fast-rua-lumos-touch-r1
 
 ## 3. AGX 环境
 
-建议使用 Ubuntu 22.04、aarch64 和 Python 3.10。SDK 安装依赖以 `startouch_sdk-ready/README_INSTALL.md` 为准。
+建议使用 Ubuntu 22.04（建议JetPark 6.2.3）、aarch64 和 Python 3.10。SDK 安装依赖以 `startouch_sdk-ready/README_INSTALL.md` 为准。
 
 ```bash
 sudo apt-get update
